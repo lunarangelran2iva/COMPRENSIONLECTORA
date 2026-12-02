@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comprensión Lectora · LURA LAB</title>
+  <meta name="description" content="Plataforma interactiva de comprensión lectora de LURA LAB: lee, comprende, analiza, reflexiona y evalúate. Creada por el Prof. Omar Alejandro Luna Rangel.">
+  <meta name="author" content="Prof. Omar Alejandro Luna Rangel">
+  <meta name="theme-color" content="#0E1A3A">
+  <meta property="og:title" content="Comprensión Lectora · LURA LAB">
+  <meta property="og:description" content="Lee, comprende, analiza, reflexiona y obtén tu calificación automáticamente.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ ICONOS (sprite SVG) ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.4" y2="16.4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.2 13.9 7 23 12 20 17 23 15.8 13.9"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 20l6.5-11 4 6.5 2.5-3.5L21 20z"/><path d="M8 11.5l1.5 1.5 1.5-1.5"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 4h13a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M18 9h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2"/><line x1="8" y1="8" x2="14" y2="8"/><line x1="8" y1="12" x2="14" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2h6"/><path d="M10 2v6L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8V2"/><path d="M7.2 15h9.6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><polyline points="3 8 5 5 7 8"/><polyline points="3 16 5 19 7 16"/><line x1="5" y1="5" x2="5" y2="19"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></symbol>
+    <symbol id="i-toggle" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><polyline points="22 4 12 14 9 11"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ ENCABEZADO ============ -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#/" class="brand" aria-label="LURA LAB, ir al inicio">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-text">LURA<b>LAB</b></span>
+      <span class="brand-sub">Comprensión Lectora</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <svg class="ic"><use href="#i-menu"/></svg>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+      <a href="#/" data-nav="inicio">Inicio</a>
+      <button type="button" data-scroll="aprenderas">¿Qué aprenderás?</button>
+      <button type="button" data-scroll="como">¿Cómo funciona?</button>
+      <a href="#/lecturas" data-nav="lecturas">Lecturas</a>
+      <a href="#/lecturas" class="btn btn--gold btn--sm nav-cta">Comenzar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ LANDING ============ -->
+  <section id="view-landing" class="view">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><svg class="ic"><use href="#i-sparkle"/></svg> LURA LAB · Plataforma de lectura</p>
+          <h1 class="hero-title">Comprensión <em>Lectora</em></h1>
+          <p class="hero-tagline">Leer no es pasar los ojos por las palabras: es descubrir lo que dicen, lo que callan y lo que despiertan en ti.</p>
+          <p class="hero-desc">Lecturas de distintos tipos de texto —cuento, leyenda, noticia, texto científico, biografía y texto argumentativo— con actividades interactivas para comprender, analizar, reflexionar y comprobar lo que aprendiste.</p>
+          <div class="hero-actions">
+            <a href="#/lecturas" class="btn btn--gold btn--lg">COMENZAR A APRENDER <svg class="ic"><use href="#i-right"/></svg></a>
+            <button type="button" class="btn btn--ghost-light btn--lg" data-scroll="como">¿Cómo funciona?</button>
+          </div>
+          <ul class="hero-stats">
+            <li><strong data-stat="lecturas">6</strong><span>lecturas</span></li>
+            <li><strong data-stat="actividades">150</strong><span>actividades</span></li>
+            <li><strong>10</strong><span>calificación automática</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <div class="art-book">
+            <div class="art-page art-page--l">
+              <span class="art-kicker">Leyenda</span>
+              <span class="art-title">Los volcanes</span>
+              <span class="art-line w90"></span><span class="art-line w80"></span><span class="art-line w95"></span>
+              <span class="art-line w70"></span><span class="art-line w85"></span><span class="art-line w60"></span>
+            </div>
+            <div class="art-page art-page--r">
+              <span class="art-line w85"></span><span class="art-line w95"></span>
+              <span class="art-mark">«mujer blanca»</span>
+              <span class="art-line w90"></span><span class="art-line w75"></span><span class="art-line w88"></span><span class="art-line w50"></span>
+            </div>
+          </div>
+          <div class="art-chip art-chip--1"><svg class="ic"><use href="#i-search"/></svg> Comprende</div>
+          <div class="art-chip art-chip--2"><svg class="ic"><use href="#i-layers"/></svg> Analiza</div>
+          <div class="art-chip art-chip--3"><svg class="ic"><use href="#i-message"/></svg> Reflexiona</div>
+          <div class="art-score">
+            <span>Tu calificación</span>
+            <strong>9.0<small>/10</small></strong>
+            <em>MUY BIEN</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUÉ APRENDERÁS -->
+    <section class="section" id="aprenderas">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Habilidades lectoras</p>
+          <h2>¿Qué aprenderás?</h2>
+          <p>Cada lectura trabaja los tres niveles de la comprensión: literal, inferencial y crítico.</p>
+        </div>
+        <div class="cards-grid">
+          <article class="feature"><span class="feature-ic t-coral"><svg class="ic"><use href="#i-search"/></svg></span><h3>Comprensión literal</h3><p>Localizar información explícita: datos, personajes, hechos y secuencias.</p></article>
+          <article class="feature"><span class="feature-ic t-teal"><svg class="ic"><use href="#i-layers"/></svg></span><h3>Inferencias</h3><p>Deducir lo que el texto no dice directamente a partir de pistas.</p></article>
+          <article class="feature"><span class="feature-ic t-gold"><svg class="ic"><use href="#i-target"/></svg></span><h3>Intención y propósito</h3><p>Identificar para qué se escribió un texto y cómo busca influir en quien lo lee.</p></article>
+          <article class="feature"><span class="feature-ic t-blue"><svg class="ic"><use href="#i-grid"/></svg></span><h3>Estructura textual</h3><p>Reconocer cómo se organiza cada tipo de texto: narrativo, informativo y argumentativo.</p></article>
+          <article class="feature"><span class="feature-ic t-plum"><svg class="ic"><use href="#i-scale"/></svg></span><h3>Hechos y opiniones</h3><p>Distinguir datos verificables de valoraciones personales.</p></article>
+          <article class="feature"><span class="feature-ic t-navy"><svg class="ic"><use href="#i-message"/></svg></span><h3>Pensamiento crítico</h3><p>Interpretar, valorar y relacionar lo leído con tu vida y tu comunidad.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="section section--tint" id="como">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Tu recorrido</p>
+          <h2>¿Cómo funciona?</h2>
+          <p>Cada lectura es una ruta de cinco etapas. Avanza a tu ritmo y vuelve a cualquier paso cuando lo necesites.</p>
+        </div>
+        <ol class="journey">
+          <li><span class="journey-n">1</span><span class="journey-ic"><svg class="ic"><use href="#i-bulb"/></svg></span><h3>Aprende</h3><p>Conoce las características del tipo de texto y lee con una estrategia.</p></li>
+          <li><span class="journey-n">2</span><span class="journey-ic"><svg class="ic"><use href="#i-search"/></svg></span><h3>Practica</h3><p><b>Comprende:</b> localiza datos, ordena hechos y relaciona información.</p></li>
+          <li><span class="journey-n">3</span><span class="journey-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h3>Supera el reto</h3><p><b>Analiza y reflexiona:</b> inferencias, intención, estructura e interpretación.</p></li>
+          <li><span class="journey-n">4</span><span class="journey-ic"><svg class="ic"><use href="#i-edit"/></svg></span><h3>Resuelve la evaluación</h3><p>Diez preguntas que miden conocimiento, comprensión, aplicación y análisis.</p></li>
+          <li><span class="journey-n">5</span><span class="journey-ic"><svg class="ic"><use href="#i-award"/></svg></span><h3>Obtén tu calificación</h3><p>Resultado inmediato sobre 10, con tu tiempo y nivel de desempeño.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- LECTURAS -->
+    <section class="section" id="biblioteca">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Biblioteca</p>
+          <h2>Elige tu lectura</h2>
+          <p>Seis tipos de texto, seis maneras de leer el mundo.</p>
+        </div>
+        <div class="reading-grid" id="landingReadings"></div>
+        <div class="center mt-lg"><a href="#/lecturas" class="btn btn--primary btn--lg">Ver todas las lecturas <svg class="ic"><use href="#i-right"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="section section--navy">
+      <div class="container">
+        <div class="section-head section-head--light">
+          <p class="kicker">Beneficios</p>
+          <h2>Diseñada para aprender de verdad</h2>
+        </div>
+        <div class="benefits">
+          <article class="benefit"><svg class="ic"><use href="#i-clock"/></svg><h3>Aprende a tu ritmo</h3><p>Lee, regresa al texto y avanza cuando estés listo. Tu progreso se guarda en este dispositivo.</p></article>
+          <article class="benefit"><svg class="ic"><use href="#i-sparkle"/></svg><h3>Practica de manera interactiva</h3><p>Ordena, relaciona, clasifica, completa y detecta errores: mucho más que opción múltiple.</p></article>
+          <article class="benefit"><svg class="ic"><use href="#i-circle-check"/></svg><h3>Comprueba tus conocimientos</h3><p>Cada respuesta incluye una explicación para que entiendas el porqué.</p></article>
+          <article class="benefit"><svg class="ic"><use href="#i-award"/></svg><h3>Obtén tu calificación</h3><p>Evaluación automática con calificación sobre 10, porcentaje, tiempo y nivel de desempeño.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTORÍA -->
+    <section class="section">
+      <div class="container">
+        <div class="author-card">
+          <div class="author-brand">
+            <span class="brand-mark brand-mark--lg" aria-hidden="true"><span></span></span>
+            <p class="author-logo">LURA<b>LAB</b></p>
+            <p class="author-slogan">«Porque la educación merece ser hermosa»</p>
+          </div>
+          <div class="author-info">
+            <p class="kicker">Identidad y autoría</p>
+            <h2>Creado por<br><span>Prof. Omar Alejandro Luna Rangel</span></h2>
+            <p>LURA LAB desarrolla experiencias educativas digitales con un diseño cuidado y contenido riguroso. Esta plataforma no establece un grado escolar fijo: cada docente puede adaptarla a las necesidades de su grupo.</p>
+            <a href="#/lecturas" class="btn btn--primary">COMENZAR A APRENDER <svg class="ic"><use href="#i-right"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ APLICACIÓN (biblioteca / lectura) ============ -->
+  <section id="view-app" class="view" hidden></section>
+</main>
+
+<!-- ============ PIE DE PÁGINA ============ -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#/" class="brand brand--light" aria-label="LURA LAB, ir al inicio">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-text">LURA<b>LAB</b></span>
+      </a>
+      <p>«Porque la educación merece ser hermosa»</p>
+    </div>
+    <div class="footer-meta">
+      <p><strong>Prof. Omar Alejandro Luna Rangel</strong></p>
+      <p>Material educativo gratuito</p>
+      <p class="footer-legal">© <span id="year">2026</span> LURA LAB. Todos los derechos reservados. Se permite su uso educativo sin fines de lucro; queda prohibida su venta o reproducción comercial sin autorización del autor.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ PANEL DE LECTURA ============ -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-drawer></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Texto de la lectura">
+    <div class="drawer-head">
+      <span class="drawer-title"><svg class="ic"><use href="#i-book"/></svg> Consulta la lectura</span>
+      <button class="icon-btn" data-close-drawer aria-label="Cerrar lectura"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card" role="dialog" aria-modal="true" id="modalCard"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
